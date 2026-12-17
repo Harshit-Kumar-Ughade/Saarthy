@@ -92,7 +92,7 @@ async function migrateLegacyLocalData(uid) {
           taken: Boolean(m.taken),
           taken_at: m.taken ? toDbTimestamp(m.takenAt) : null
         })),
-        { onConflict: 'user_id,id', ignoreDuplicates: true }
+        { onConflict: 'id', ignoreDuplicates: true }
       );
     }
 
@@ -106,7 +106,7 @@ async function migrateLegacyLocalData(uid) {
           category: r.category || 'Health',
           completed: Boolean(r.completed)
         })),
-        { onConflict: 'user_id,id', ignoreDuplicates: true }
+        { onConflict: 'id', ignoreDuplicates: true }
       );
     }
 
@@ -124,7 +124,7 @@ async function migrateLegacyLocalData(uid) {
           notes: a.notes || '',
           status: a.status || 'Upcoming'
         })),
-        { onConflict: 'user_id,id', ignoreDuplicates: true }
+        { onConflict: 'id', ignoreDuplicates: true }
       );
     }
 
@@ -138,7 +138,7 @@ async function migrateLegacyLocalData(uid) {
           phone: c.phone,
           primary: Boolean(c.primary)
         })),
-        { onConflict: 'user_id,id', ignoreDuplicates: true }
+        { onConflict: 'id', ignoreDuplicates: true }
       );
     }
 
@@ -153,7 +153,7 @@ async function migrateLegacyLocalData(uid) {
           time: v.time,
           notes: v.notes || ''
         })),
-        { onConflict: 'user_id,id', ignoreDuplicates: true }
+        { onConflict: 'id', ignoreDuplicates: true }
       );
     }
 
@@ -315,7 +315,7 @@ export const SaarthyDB = {
       notes: med.notes || '',
       taken: Boolean(med.taken),
       taken_at: med.taken ? toDbTimestamp(med.takenAt) : null
-    }, { onConflict: 'user_id,id' });
+    }, { onConflict: 'id' });
     throwIfError(error, 'saveMedicine');
   },
 
@@ -372,7 +372,7 @@ export const SaarthyDB = {
       time: rt.time,
       category: rt.category,
       completed: Boolean(rt.completed)
-    }, { onConflict: 'user_id,id' });
+    }, { onConflict: 'id' });
     throwIfError(error, 'saveRoutine');
   },
 
@@ -434,7 +434,7 @@ export const SaarthyDB = {
       phone: apt.phone || '',
       notes: apt.notes || '',
       status: apt.status || 'Upcoming'
-    }, { onConflict: 'user_id,id' });
+    }, { onConflict: 'id' });
     throwIfError(error, 'saveAppointment');
   },
 
@@ -480,7 +480,7 @@ export const SaarthyDB = {
       relation: ct.relation,
       phone: ct.phone,
       primary: Boolean(ct.primary)
-    }, { onConflict: 'user_id,id' });
+    }, { onConflict: 'id' });
     throwIfError(error, 'saveContact');
   },
 
@@ -521,7 +521,7 @@ export const SaarthyDB = {
       date: v.date,
       time: v.time,
       notes: v.notes || ''
-    }, { onConflict: 'user_id,id' });
+    }, { onConflict: 'id' });
     throwIfError(error, 'saveVital');
   },
 
