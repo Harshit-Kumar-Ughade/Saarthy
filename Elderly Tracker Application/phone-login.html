@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saarthy — Phone &amp; OTP Sign In</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#4A7C59" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-brand">
+        <img src="assets/saarthy-logo.svg" alt="Saarthy Logo" class="header-logo" />
+        <div class="header-brand-text">
+          <h1 class="header-title" data-i18n="app_name">Saarthy</h1>
+          <span class="header-subtitle" data-i18n="sub_phone">Phone Number &amp; OTP Verification</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-lang-toggle" class="btn-header-pill" type="button" aria-label="Switch language">हिं</button>
+        <button id="btn-theme-toggle" class="btn-header-pill" type="button" aria-label="Switch to dark theme">🌙</button>
+        <button id="btn-text-size" class="btn-header-pill" type="button">A+</button>
+      </div>
+    </header>
+
+    <main class="app-main" style="padding-bottom: 36px; gap: 16px;">
+      <!-- Saarthy Logo & Title -->
+      <section class="auth-brand-hero" aria-label="Saarthy Brand">
+        <div class="auth-logo-wrap">
+          <img src="assets/saarthy-logo.svg" alt="Saarthy stethoscope and health logo" />
+        </div>
+        <h2 class="auth-brand-name" data-i18n="app_name">Saarthy</h2>
+        <p class="auth-brand-tagline" data-i18n="phone_tagline">Sign in securely using your mobile phone number and a 6-digit OTP code.</p>
+      </section>
+
+      <div id="phone-auth-alert" class="item-card" style="display: none; border-color: var(--danger-border); background: var(--danger-soft); color: var(--danger-dark);" role="alert"></div>
+
+      <!-- Phone Number + OTP Card -->
+      <section class="item-card">
+        <div class="card-title-group">
+          <h3 class="card-title" data-i18n="phone_card_title">📱 Phone Number &amp; OTP</h3>
+          <span class="card-meta" data-i18n="phone_card_sub">Include your country code (for example +91 98765 43210)</span>
+        </div>
+
+        <form id="phone-form" style="display: flex; flex-direction: column; gap: 14px;">
+          <div class="form-group">
+            <label class="form-label" for="phone-number" data-i18n="lbl_mobile">Mobile Number</label>
+            <input id="phone-number" class="form-input" type="tel" placeholder="+91 98765 43210" autocomplete="tel" required />
+          </div>
+          <div id="recaptcha-container"></div>
+          <button id="btn-send-otp" class="btn btn-primary btn-block" type="submit" data-i18n="btn_send_otp">Send OTP</button>
+        </form>
+
+        <form id="otp-form" style="display: none; flex-direction: column; gap: 14px; margin-top: 4px;">
+          <div class="form-group">
+            <label class="form-label" for="otp-code" data-i18n="lbl_otp">Enter 6-Digit OTP</label>
+            <input id="otp-code" class="form-input" type="text" inputmode="numeric" maxlength="6" placeholder="123456" required />
+          </div>
+          <button id="btn-verify-otp" class="btn btn-success btn-block" type="submit" data-i18n="btn_verify_otp">Verify OTP &amp; Sign In</button>
+          <button id="btn-reset-phone" class="btn btn-outline btn-block" type="button" data-i18n="btn_change_phone">Change Phone Number</button>
+        </form>
+
+        <div class="auth-inline-link-row">
+          <span data-i18n="phone_back_prompt">Want to use email instead?</span>
+          <a href="login.html" class="auth-inline-link" data-i18n="phone_back_link">← Back to Gmail &amp; Password Sign In</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/common.js"></script>
+  <script type="module" src="js/phone-login.js"></script>
+</body>
+</html>

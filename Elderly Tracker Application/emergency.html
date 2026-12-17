@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saarthy — Emergency &amp; Family Contacts</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#4A7C59" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header header-emergency">
+      <div class="header-brand">
+        <img src="assets/saarthy-logo.svg" alt="Saarthy Logo" class="header-logo" />
+        <div class="header-brand-text">
+          <h1 class="header-title" data-i18n="app_name">Saarthy</h1>
+          <span class="header-subtitle" data-i18n="sub_emergency">Ambulance SOS &amp; Family Contacts</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-lang-toggle" class="btn-header-pill" type="button" aria-label="Switch language">हिं</button>
+        <button id="btn-theme-toggle" class="btn-header-pill" type="button" aria-label="Switch to dark theme">🌙</button>
+        <button id="btn-text-size" class="btn-header-pill" type="button">A+</button>
+        <button id="btn-sign-out" class="btn-header-pill" type="button" data-i18n="sign_out" aria-label="Sign Out">Sign Out</button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- Ambulance & SOS Hero -->
+      <section class="emergency-hero" aria-label="Emergency ambulance call">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+          <h2 data-i18n="amb_sos">🚑 Ambulance SOS</h2>
+          <button id="btn-edit-emergency" class="btn btn-outline btn-sm" type="button" style="min-height: 40px;" data-i18n="btn_edit">Edit</button>
+        </div>
+        <p data-i18n="amb_desc">Tap below to immediately call emergency medical services.</p>
+        <div id="emergency-buttons" style="display: flex; flex-direction: column; gap: 10px;"></div>
+      </section>
+
+      <!-- Medical ID Card -->
+      <section class="item-card" aria-label="Medical ID information">
+        <div class="card-top">
+          <div class="card-title-group">
+            <h2 class="card-title" data-i18n="med_id_title">🪪 Medical ID</h2>
+            <span class="card-meta" data-i18n="med_id_sub">Show this to ambulance or doctor</span>
+          </div>
+          <button id="btn-edit-medical" class="btn btn-outline btn-sm" type="button" data-i18n="btn_edit">Edit</button>
+        </div>
+        <div id="medical-id-details" style="display: flex; flex-direction: column; gap: 6px; font-size: var(--font-sm);"></div>
+      </section>
+
+      <!-- Close Family Contacts -->
+      <section>
+        <div class="section-header" style="margin-bottom: 12px;">
+          <h2 class="section-title" data-i18n="family_title">Close Family Members</h2>
+          <button id="btn-open-contact-modal" class="btn btn-primary btn-sm" type="button" data-i18n="btn_add_contact">+ Add Contact</button>
+        </div>
+        <div id="family-contact-list" class="card-list">
+          <div class="empty-state" data-i18n="loading_contacts">Loading family contacts...</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <a href="index.html" class="nav-item">
+        <span class="nav-icon" aria-hidden="true">💊</span>
+        <span data-i18n="nav_dashboard">Dashboard</span>
+      </a>
+      <a href="routine.html" class="nav-item">
+        <span class="nav-icon" aria-hidden="true">📋</span>
+        <span data-i18n="nav_routine">Routine</span>
+      </a>
+      <a href="appointments.html" class="nav-item">
+        <span class="nav-icon" aria-hidden="true">🩺</span>
+        <span data-i18n="nav_doctors">Doctors</span>
+      </a>
+      <a href="emergency.html" class="nav-item nav-emergency active" aria-current="page">
+        <span class="nav-icon" aria-hidden="true">🚑</span>
+        <span data-i18n="nav_emergency">Emergency</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Add Family Contact Modal -->
+  <div id="contact-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="contact-modal-title" class="modal-title" data-i18n="modal_add_contact">Add Family Contact</h2>
+        <button id="btn-close-contact-modal" class="btn btn-outline btn-sm" type="button" data-i18n="btn_close">Close</button>
+      </div>
+      <form id="contact-form" style="display: flex; flex-direction: column; gap: 14px;">
+        <div class="form-group">
+          <label class="form-label" for="ct-name" data-i18n="lbl_full_name">Full Name</label>
+          <input id="ct-name" class="form-input" type="text" placeholder="e.g. Priya Verma" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ct-relation" data-i18n="lbl_relation">Relationship</label>
+          <input id="ct-relation" class="form-input" type="text" placeholder="e.g. Daughter, Son, Caregiver" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ct-phone" data-i18n="lbl_phone">Phone Number</label>
+          <input id="ct-phone" class="form-input" type="tel" placeholder="e.g. +91 98765 43210" required />
+        </div>
+        <label style="display: flex; align-items: center; gap: 10px; font-weight: 700; cursor: pointer;">
+          <input id="ct-primary" type="checkbox" style="width: 22px; height: 22px;" />
+          <span data-i18n="lbl_primary_check">Mark as Primary Emergency Contact</span>
+        </label>
+        <button class="btn btn-primary btn-block" type="submit" data-i18n="btn_save_contact">Save Contact</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Emergency Numbers Modal -->
+  <div id="emergency-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="em-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="em-modal-title" class="modal-title" data-i18n="modal_em_nums">Emergency Numbers</h2>
+        <button id="btn-close-em-modal" class="btn btn-outline btn-sm" type="button" data-i18n="btn_close">Close</button>
+      </div>
+      <form id="emergency-form" style="display: flex; flex-direction: column; gap: 14px;">
+        <div class="form-group">
+          <label class="form-label" for="em-ambulance" data-i18n="lbl_amb_num">Ambulance / Medical SOS Number</label>
+          <input id="em-ambulance" class="form-input" type="tel" placeholder="e.g. 108 or 102 or 911" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="em-national" data-i18n="lbl_nat_num">General Emergency Number (Optional)</label>
+          <input id="em-national" class="form-input" type="tel" placeholder="e.g. 112 or 911" />
+        </div>
+        <button class="btn btn-danger btn-block" type="submit" data-i18n="btn_save_em">Save Emergency Numbers</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit Medical ID Modal -->
+  <div id="medical-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="medid-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="medid-modal-title" class="modal-title" data-i18n="modal_edit_medid">Edit Medical ID</h2>
+        <button id="btn-close-medid-modal" class="btn btn-outline btn-sm" type="button" data-i18n="btn_close">Close</button>
+      </div>
+      <form id="medical-form" style="display: flex; flex-direction: column; gap: 14px;">
+        <div class="form-group">
+          <label class="form-label" for="mid-name" data-i18n="lbl_full_name">Full Name</label>
+          <input id="mid-name" class="form-input" type="text" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="mid-age" data-i18n="lbl_age">Age</label>
+            <input id="mid-age" class="form-input" type="text" placeholder="e.g. 70" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="mid-blood" data-i18n="lbl_blood">Blood Group</label>
+            <input id="mid-blood" class="form-input" type="text" placeholder="e.g. O+" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="mid-allergies" data-i18n="lbl_allergies">Allergies</label>
+          <input id="mid-allergies" class="form-input" type="text" placeholder="e.g. Penicillin or None" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="mid-conditions" data-i18n="lbl_conditions">Health Conditions</label>
+          <input id="mid-conditions" class="form-input" type="text" placeholder="e.g. Blood Pressure, Diabetes" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="mid-address" data-i18n="lbl_address">Home Address</label>
+          <input id="mid-address" class="form-input" type="text" placeholder="Your full home address" />
+        </div>
+        <button class="btn btn-primary btn-block" type="submit" data-i18n="btn_save_medid">Save Medical ID</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/common.js"></script>
+  <script type="module" src="js/emergency.js"></script>
+</body>
+</html>

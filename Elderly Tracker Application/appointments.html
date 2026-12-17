@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saarthy — Doctor Appointments</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#4A7C59" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-brand">
+        <img src="assets/saarthy-logo.svg" alt="Saarthy Logo" class="header-logo" />
+        <div class="header-brand-text">
+          <h1 class="header-title" data-i18n="app_name">Saarthy</h1>
+          <span class="header-subtitle" data-i18n="sub_doctors">Doctor Visits &amp; Clinic Dates</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-lang-toggle" class="btn-header-pill" type="button" aria-label="Switch language">हिं</button>
+        <button id="btn-theme-toggle" class="btn-header-pill" type="button" aria-label="Switch to dark theme">🌙</button>
+        <button id="btn-text-size" class="btn-header-pill" type="button">A+</button>
+        <button id="btn-sign-out" class="btn-header-pill" type="button" data-i18n="sign_out" aria-label="Sign Out">Sign Out</button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- Highlighted Next Appointment -->
+      <section aria-label="Next upcoming doctor appointment">
+        <div id="next-appointment-box"></div>
+      </section>
+
+      <!-- Appointments List -->
+      <section>
+        <div class="section-header" style="margin-bottom: 12px;">
+          <h2 class="section-title" data-i18n="all_appointments">All Appointments</h2>
+          <button id="btn-open-apt-modal" class="btn btn-primary btn-sm" type="button" data-i18n="btn_add_visit">+ Add Visit</button>
+        </div>
+
+        <div class="chip-row" role="tablist" aria-label="Filter appointments" style="margin-bottom: 14px;">
+          <button class="chip active" data-filter="Upcoming" type="button" data-i18n="filter_upcoming">Upcoming</button>
+          <button class="chip" data-filter="Completed" type="button" data-i18n="filter_completed">Completed</button>
+          <button class="chip" data-filter="All" type="button" data-i18n="filter_all">All</button>
+        </div>
+
+        <div id="appointment-list" class="card-list">
+          <div class="empty-state" data-i18n="loading_apts">Loading your appointments...</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <a href="index.html" class="nav-item">
+        <span class="nav-icon" aria-hidden="true">💊</span>
+        <span data-i18n="nav_dashboard">Dashboard</span>
+      </a>
+      <a href="routine.html" class="nav-item">
+        <span class="nav-icon" aria-hidden="true">📋</span>
+        <span data-i18n="nav_routine">Routine</span>
+      </a>
+      <a href="appointments.html" class="nav-item active" aria-current="page">
+        <span class="nav-icon" aria-hidden="true">🩺</span>
+        <span data-i18n="nav_doctors">Doctors</span>
+      </a>
+      <a href="emergency.html" class="nav-item nav-emergency">
+        <span class="nav-icon" aria-hidden="true">🚑</span>
+        <span data-i18n="nav_emergency">Emergency</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Add Appointment Modal -->
+  <div id="apt-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="apt-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="apt-modal-title" class="modal-title" data-i18n="modal_add_visit">Add Doctor Visit</h2>
+        <button id="btn-close-apt-modal" class="btn btn-outline btn-sm" type="button" data-i18n="btn_close">Close</button>
+      </div>
+      <form id="apt-form" style="display: flex; flex-direction: column; gap: 14px;">
+        <div class="form-group">
+          <label class="form-label" for="apt-doctor" data-i18n="lbl_doc_name">Doctor Name</label>
+          <input id="apt-doctor" class="form-input" type="text" placeholder="e.g. Dr. Sunita Rao" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="apt-specialty" data-i18n="lbl_specialty">Specialty</label>
+          <input id="apt-specialty" class="form-input" type="text" placeholder="e.g. Orthopedic / General" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="apt-date" data-i18n="lbl_apt_date">Appointment Date</label>
+            <input id="apt-date" class="form-input" type="date" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="apt-time" data-i18n="lbl_time">Time</label>
+            <input id="apt-time" class="form-input" type="time" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="apt-clinic" data-i18n="lbl_clinic">Clinic / Hospital Address</label>
+          <input id="apt-clinic" class="form-input" type="text" placeholder="e.g. City Care Clinic, 2nd Floor" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="apt-phone" data-i18n="lbl_clinic_phone">Clinic Phone (Optional)</label>
+          <input id="apt-phone" class="form-input" type="tel" placeholder="e.g. +91 98765 43210" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="apt-notes" data-i18n="lbl_notes_opt">Notes (Optional)</label>
+          <input id="apt-notes" class="form-input" type="text" placeholder="e.g. Fasting blood test before visit" />
+        </div>
+        <button class="btn btn-primary btn-block" type="submit" data-i18n="btn_save_apt">Save Appointment</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/common.js"></script>
+  <script type="module" src="js/appointments.js"></script>
+</body>
+</html>

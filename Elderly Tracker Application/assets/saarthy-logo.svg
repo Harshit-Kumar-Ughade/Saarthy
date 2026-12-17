@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Saarthy Stethoscope and Health Logo">
+  <defs>
+    <linearGradient id="saarthyBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#386144" />
+      <stop offset="100%" stop-color="#4A7C59" />
+    </linearGradient>
+    <linearGradient id="saarthyCross" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#E6FFFA" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded Badge Background -->
+  <rect x="6" y="6" width="108" height="108" rx="28" fill="url(#saarthyBg)" />
+  <rect x="10" y="10" width="100" height="100" rx="24" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2" />
+
+  <!-- Stethoscope Earpieces & Y-Tube -->
+  <path d="M36 26 C36 22, 41 22, 42 26 L44 46 C45 58, 53 64, 60 64 C67 64, 75 58, 76 46 L78 26 C79 22, 84 22, 84 26"
+        fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Ear Tips -->
+  <circle cx="36" cy="25" r="3.5" fill="#FDE68A" />
+  <circle cx="84" cy="25" r="3.5" fill="#FDE68A" />
+
+  <!-- Stethoscope Lower Tube curving to Chestpiece -->
+  <path d="M60 64 L60 76 C60 88, 78 92, 84 82 C88 76, 88 68, 86 63"
+        fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" />
+
+  <!-- Stethoscope Chestpiece -->
+  <circle cx="85" cy="59" r="9" fill="#FDE68A" stroke="#2B302C" stroke-width="2.5" />
+  <circle cx="85" cy="59" r="4" fill="#4A7C59" />
+
+  <!-- Health Symbol (Medical Cross inside Terracotta Badge) -->
+  <circle cx="43" cy="83" r="16" fill="#E07A5F" stroke="#FFFFFF" stroke-width="2.5" />
+  <rect x="40" y="74" width="6" height="18" rx="2" fill="url(#saarthyCross)" />
+  <rect x="34" y="80" width="18" height="6" rx="2" fill="url(#saarthyCross)" />
+</svg>

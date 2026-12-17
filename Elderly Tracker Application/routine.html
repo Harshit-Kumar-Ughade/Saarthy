@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saarthy — Daily Routine</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#4A7C59" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-brand">
+        <img src="assets/saarthy-logo.svg" alt="Saarthy Logo" class="header-logo" />
+        <div class="header-brand-text">
+          <h1 class="header-title" data-i18n="app_name">Saarthy</h1>
+          <span class="header-subtitle" data-i18n="sub_routine">Daily Routine &amp; Habits</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-lang-toggle" class="btn-header-pill" type="button" aria-label="Switch language">हिं</button>
+        <button id="btn-theme-toggle" class="btn-header-pill" type="button" aria-label="Switch to dark theme">🌙</button>
+        <button id="btn-text-size" class="btn-header-pill" type="button">A+</button>
+        <button id="btn-sign-out" class="btn-header-pill" type="button" data-i18n="sign_out" aria-label="Sign Out">Sign Out</button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- Progress Card -->
+      <section class="progress-card" aria-label="Routine completion progress">
+        <div class="progress-header">
+          <span data-i18n="todays_progress">Today's Progress</span>
+          <span id="routine-progress-text">0 of 0 done</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="routine-progressbar">
+          <div id="routine-progress-fill" class="progress-fill" style="width: 0%;"></div>
+        </div>
+      </section>
+
+      <!-- Controls -->
+      <section>
+        <div class="section-header" style="margin-bottom: 12px;">
+          <h2 class="section-title" data-i18n="daily_activities">Daily Activities</h2>
+          <div style="display: flex; gap: 8px;">
+            <button id="btn-reset-day" class="btn btn-outline btn-sm" type="button" data-i18n="btn_reset_day">Reset Day</button>
+            <button id="btn-open-routine-modal" class="btn btn-primary btn-sm" type="button" data-i18n="btn_add_task">+ Add Task</button>
+          </div>
+        </div>
+
+        <div class="chip-row" role="tablist" aria-label="Filter routine by category" style="margin-bottom: 14px;">
+          <button class="chip active" data-category="All" type="button" data-i18n="filter_all">All</button>
+          <button class="chip" data-category="Health" type="button" data-i18n="cat_health">Health</button>
+          <button class="chip" data-category="Meal" type="button" data-i18n="cat_meals">Meals</button>
+          <button class="chip" data-category="Exercise" type="button" data-i18n="cat_exercise">Exercise</button>
+          <button class="chip" data-category="Social" type="button" data-i18n="cat_social">Social</button>
+        </div>
+
+        <div id="routine-list" class="card-list">
+          <div class="empty-state" data-i18n="loading_routine">Loading your daily routine...</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <a href="index.html" class="nav-item">
+        <span class="nav-icon" aria-hidden="true">💊</span>
+        <span data-i18n="nav_dashboard">Dashboard</span>
+      </a>
+      <a href="routine.html" class="nav-item active" aria-current="page">
+        <span class="nav-icon" aria-hidden="true">📋</span>
+        <span data-i18n="nav_routine">Routine</span>
+      </a>
+      <a href="appointments.html" class="nav-item">
+        <span class="nav-icon" aria-hidden="true">🩺</span>
+        <span data-i18n="nav_doctors">Doctors</span>
+      </a>
+      <a href="emergency.html" class="nav-item nav-emergency">
+        <span class="nav-icon" aria-hidden="true">🚑</span>
+        <span data-i18n="nav_emergency">Emergency</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Add Routine Modal -->
+  <div id="routine-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="routine-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="routine-modal-title" class="modal-title" data-i18n="modal_add_task">Add Daily Task</h2>
+        <button id="btn-close-routine-modal" class="btn btn-outline btn-sm" type="button" data-i18n="btn_close">Close</button>
+      </div>
+      <form id="routine-form" style="display: flex; flex-direction: column; gap: 14px;">
+        <div class="form-group">
+          <label class="form-label" for="rt-title" data-i18n="lbl_activity_name">Activity Name</label>
+          <input id="rt-title" class="form-input" type="text" placeholder="e.g. Evening walk or stretching" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="rt-time" data-i18n="lbl_time">Time</label>
+            <input id="rt-time" class="form-input" type="time" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="rt-category" data-i18n="lbl_category">Category</label>
+            <select id="rt-category" class="form-select">
+              <option value="Health" data-i18n="cat_health">Health</option>
+              <option value="Meal" data-i18n="cat_meal_single">Meal</option>
+              <option value="Exercise" data-i18n="cat_exercise">Exercise</option>
+              <option value="Social" data-i18n="cat_social">Social</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit" data-i18n="btn_save_task">Save Task</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/common.js"></script>
+  <script type="module" src="js/routine.js"></script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saarthy — Medicine Dashboard</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#4A7C59" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-brand">
+        <img src="assets/saarthy-logo.svg" alt="Saarthy Logo" class="header-logo" />
+        <div class="header-brand-text">
+          <h1 class="header-title" data-i18n="app_name">Saarthy</h1>
+          <span class="header-subtitle" data-i18n="sub_dashboard">Medicine &amp; Health Dashboard</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-lang-toggle" class="btn-header-pill" type="button" aria-label="Switch language">हिं</button>
+        <button id="btn-theme-toggle" class="btn-header-pill" type="button" aria-label="Switch to dark theme">🌙</button>
+        <button id="btn-text-size" class="btn-header-pill" type="button">A+</button>
+        <button id="btn-sign-out" class="btn-header-pill" type="button" data-i18n="sign_out" aria-label="Sign Out">Sign Out</button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- Live Greeting, Date & Clock -->
+      <section class="date-clock-banner" aria-label="Current date and time">
+        <div>
+          <div id="greeting-text" class="greeting-text">Good Morning</div>
+          <div id="current-date-text" class="current-date-text">Loading date...</div>
+        </div>
+        <div id="live-clock" class="live-clock">--:--</div>
+      </section>
+
+      <div style="display: flex; justify-content: flex-end;">
+        <span id="db-status-badge" class="status-pill done" style="font-size: 13px;" data-i18n="db_syncing">☁️ Syncing Database...</span>
+      </div>
+
+      <!-- Quick Emergency / Ambulance Strip -->
+      <a href="emergency.html" class="sos-strip" aria-label="Go to Emergency and Ambulance contacts">
+        <div class="sos-strip-info">
+          <span class="sos-badge">SOS</span>
+          <div class="sos-strip-text">
+            <strong data-i18n="sos_title">Need Urgent Help?</strong>
+            <span data-i18n="sos_sub">Tap for Ambulance &amp; Family Contacts</span>
+          </div>
+        </div>
+        <span class="sos-strip-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <!-- Quick Overview Summary -->
+      <section class="summary-grid" aria-label="Daily summary">
+        <a href="routine.html" class="summary-card">
+          <span class="summary-label" data-i18n="sum_routine">Daily Routine</span>
+          <span id="summary-routine-val" class="summary-value">0 / 0</span>
+          <span class="summary-sub" data-i18n="sum_routine_sub">Tasks completed</span>
+        </a>
+        <a href="appointments.html" class="summary-card">
+          <span class="summary-label" data-i18n="sum_doctor">Next Doctor Visit</span>
+          <span id="summary-apt-val" class="summary-value" data-i18n="sum_doctor_none">None</span>
+          <span id="summary-apt-sub" class="summary-sub" data-i18n="sum_doctor_sub_none">No upcoming visit</span>
+        </a>
+      </section>
+
+      <!-- Medicine Schedule Header -->
+      <section>
+        <div class="section-header" style="margin-bottom: 12px;">
+          <h2 class="section-title" data-i18n="med_schedule">Medicine Schedule</h2>
+          <button id="btn-open-med-modal" class="btn btn-primary btn-sm" type="button" data-i18n="btn_add_med">+ Add Medicine</button>
+        </div>
+
+        <div class="chip-row" role="tablist" aria-label="Filter medicines by time of day" style="margin-bottom: 14px;">
+          <button class="chip active" data-period="All" type="button" data-i18n="filter_all">All</button>
+          <button class="chip" data-period="Morning" type="button" data-i18n="filter_morning">Morning</button>
+          <button class="chip" data-period="Afternoon" type="button" data-i18n="filter_afternoon">Afternoon</button>
+          <button class="chip" data-period="Evening" type="button" data-i18n="filter_evening">Evening</button>
+          <button class="chip" data-period="Night" type="button" data-i18n="filter_night">Night</button>
+        </div>
+
+        <div id="medicine-list" class="card-list">
+          <div class="empty-state" data-i18n="loading_meds">Loading your medicines...</div>
+        </div>
+      </section>
+
+      <!-- Health Vitals Log -->
+      <section>
+        <div class="section-header" style="margin-bottom: 12px;">
+          <h2 class="section-title" data-i18n="vitals_title">Health Vitals Log</h2>
+          <button id="btn-open-vital-modal" class="btn btn-primary btn-sm" type="button" data-i18n="btn_log_vital">+ Log Vital</button>
+        </div>
+        <div id="vitals-list" class="card-list">
+          <div class="empty-state" data-i18n="loading_vitals">Loading your vitals...</div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <a href="index.html" class="nav-item active" aria-current="page">
+        <span class="nav-icon" aria-hidden="true">💊</span>
+        <span data-i18n="nav_dashboard">Dashboard</span>
+      </a>
+      <a href="routine.html" class="nav-item">
+        <span class="nav-icon" aria-hidden="true">📋</span>
+        <span data-i18n="nav_routine">Routine</span>
+      </a>
+      <a href="appointments.html" class="nav-item">
+        <span class="nav-icon" aria-hidden="true">🩺</span>
+        <span data-i18n="nav_doctors">Doctors</span>
+      </a>
+      <a href="emergency.html" class="nav-item nav-emergency">
+        <span class="nav-icon" aria-hidden="true">🚑</span>
+        <span data-i18n="nav_emergency">Emergency</span>
+      </a>
+    </nav>
+  </div>
+
+  <!-- Add Medicine Modal -->
+  <div id="med-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="med-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="med-modal-title" class="modal-title" data-i18n="modal_add_med">Add Medicine</h2>
+        <button id="btn-close-med-modal" class="btn btn-outline btn-sm" type="button" data-i18n="btn_close">Close</button>
+      </div>
+      <form id="med-form" style="display: flex; flex-direction: column; gap: 14px;">
+        <div class="form-group">
+          <label class="form-label" for="med-name" data-i18n="lbl_med_name">Medicine Name</label>
+          <input id="med-name" class="form-input" type="text" placeholder="e.g. Calcium 500mg" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="med-dosage" data-i18n="lbl_med_dosage">Dosage</label>
+          <input id="med-dosage" class="form-input" type="text" placeholder="e.g. 1 Tablet" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="med-date" data-i18n="lbl_date">Date</label>
+            <input id="med-date" class="form-input" type="date" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="med-time" data-i18n="lbl_time">Time</label>
+            <input id="med-time" class="form-input" type="time" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="med-notes" data-i18n="lbl_instructions">Instructions (Optional)</label>
+          <input id="med-notes" class="form-input" type="text" placeholder="e.g. Take after dinner with water" />
+        </div>
+        <button class="btn btn-primary btn-block" type="submit" data-i18n="btn_save_med">Save Medicine</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Health Vital Modal -->
+  <div id="vital-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="vital-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="vital-modal-title" class="modal-title" data-i18n="modal_log_vital">Log Health Vital</h2>
+        <button id="btn-close-vital-modal" class="btn btn-outline btn-sm" type="button" data-i18n="btn_close">Close</button>
+      </div>
+      <form id="vital-form" style="display: flex; flex-direction: column; gap: 14px;">
+        <div class="form-group">
+          <label class="form-label" for="vital-type" data-i18n="lbl_vital_type">Vital Type</label>
+          <select id="vital-type" class="form-select">
+            <option value="Blood Pressure" data-i18n="vital_bp">Blood Pressure (mmHg)</option>
+            <option value="Blood Sugar" data-i18n="vital_sugar">Blood Sugar (mg/dL)</option>
+            <option value="Heart Rate" data-i18n="vital_hr">Heart Rate (bpm)</option>
+            <option value="Temperature" data-i18n="vital_temp">Temperature (°F / °C)</option>
+            <option value="Weight" data-i18n="vital_weight">Weight (kg / lbs)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="vital-value" data-i18n="lbl_vital_val">Reading / Value</label>
+          <input id="vital-value" class="form-input" type="text" placeholder="e.g. 120/80 mmHg or 110 mg/dL" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="vital-date" data-i18n="lbl_date">Date</label>
+            <input id="vital-date" class="form-input" type="date" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="vital-time" data-i18n="lbl_time">Time</label>
+            <input id="vital-time" class="form-input" type="time" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="vital-notes" data-i18n="lbl_notes_opt">Notes (Optional)</label>
+          <input id="vital-notes" class="form-input" type="text" placeholder="e.g. Fasting or after walk" />
+        </div>
+        <button class="btn btn-primary btn-block" type="submit" data-i18n="btn_save_vital">Save Reading</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/common.js"></script>
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

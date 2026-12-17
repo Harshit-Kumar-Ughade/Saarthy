@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saarthy — Sign In</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#4A7C59" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-brand">
+        <img src="assets/saarthy-logo.svg" alt="Saarthy Logo" class="header-logo" />
+        <div class="header-brand-text">
+          <h1 class="header-title" data-i18n="app_name">Saarthy</h1>
+          <span class="header-subtitle" data-i18n="sub_login">Elderly Care &amp; Health Companion</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-lang-toggle" class="btn-header-pill" type="button" aria-label="Switch language">हिं</button>
+        <button id="btn-theme-toggle" class="btn-header-pill" type="button" aria-label="Switch to dark theme">🌙</button>
+        <button id="btn-text-size" class="btn-header-pill" type="button">A+</button>
+      </div>
+    </header>
+
+    <main class="app-main" style="padding-bottom: 36px; gap: 16px;">
+      <!-- Saarthy Logo & Brand Showcase -->
+      <section class="auth-brand-hero" aria-label="Saarthy Brand">
+        <div class="auth-logo-wrap">
+          <img src="assets/saarthy-logo.svg" alt="Saarthy stethoscope and health logo" />
+        </div>
+        <h2 class="auth-brand-name" data-i18n="app_name">Saarthy</h2>
+        <p class="auth-brand-tagline" data-i18n="auth_tagline">Your trusted companion for medicines, daily routine, doctor visits &amp; emergency care.</p>
+      </section>
+
+      <div id="auth-alert" class="item-card" style="display: none; border-color: var(--danger-border); background: var(--danger-soft); color: var(--danger-dark);" role="alert"></div>
+
+      <!-- Gmail & Password Sign-In Card -->
+      <section class="item-card">
+        <div class="card-title-group">
+          <h3 class="card-title" data-i18n="login_gmail_title">✉️ Sign In with Gmail</h3>
+          <span class="card-meta" data-i18n="login_gmail_sub">Enter your Gmail address and password to continue</span>
+        </div>
+
+        <form id="email-form" style="display: flex; flex-direction: column; gap: 14px;">
+          <div class="form-group">
+            <label class="form-label" for="email-input" data-i18n="lbl_gmail">Gmail Address</label>
+            <input id="email-input" class="form-input" type="email" placeholder="name@gmail.com" autocomplete="email" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="password-input" data-i18n="lbl_password">Password</label>
+            <input id="password-input" class="form-input" type="password" minlength="6" placeholder="At least 6 characters" autocomplete="current-password" required />
+          </div>
+          <div class="card-actions">
+            <button id="btn-email-signin" class="btn btn-primary btn-grow" type="submit" data-i18n="btn_sign_in">Sign In</button>
+            <button id="btn-email-signup" class="btn btn-outline btn-grow" type="button" data-i18n="btn_create_account">Create Account</button>
+          </div>
+        </form>
+
+        <!-- Small Hyperlink to Phone Number & OTP Page -->
+        <div class="auth-inline-link-row">
+          <span data-i18n="login_or_phone">Prefer mobile verification?</span>
+          <a href="phone-login.html" class="auth-inline-link" data-i18n="login_phone_link">Sign in with Phone Number &amp; OTP</a>
+        </div>
+      </section>
+
+      <div class="auth-divider" data-i18n="divider_or">or</div>
+
+      <!-- Google One-Tap Auth Card -->
+      <section class="item-card is-highlight" style="gap: 10px;">
+        <div class="card-title-group">
+          <h3 class="card-title" data-i18n="google_card_title">Google Account</h3>
+          <span class="card-meta" data-i18n="google_card_sub">Quick one-tap sign in with your Google / Gmail profile</span>
+        </div>
+        <a href="google-auth.html" class="btn btn-primary btn-block" data-i18n="btn_continue_google">
+          Continue with Google →
+        </a>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/common.js"></script>
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>
