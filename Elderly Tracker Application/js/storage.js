@@ -82,7 +82,7 @@ async function migrateLegacyLocalData(uid) {
       await supabase.from('medicines').upsert(
         meds.map((m) => ({
           id: toDbId(m.id),
-          user_id: uid,
+          id: uid,
           name: m.name,
           dosage: m.dosage,
           date: m.date,
@@ -100,7 +100,7 @@ async function migrateLegacyLocalData(uid) {
       await supabase.from('routines').upsert(
         routines.map((r) => ({
           id: toDbId(r.id),
-          user_id: uid,
+          id: uid,
           title: r.title,
           time: r.time,
           category: r.category || 'Health',
@@ -114,7 +114,7 @@ async function migrateLegacyLocalData(uid) {
       await supabase.from('appointments').upsert(
         apts.map((a) => ({
           id: toDbId(a.id),
-          user_id: uid,
+          id: uid,
           doctor: a.doctor,
           specialty: a.specialty,
           date: a.date,
@@ -132,7 +132,7 @@ async function migrateLegacyLocalData(uid) {
       await supabase.from('contacts').upsert(
         contacts.map((c) => ({
           id: toDbId(c.id),
-          user_id: uid,
+          id: uid,
           name: c.name,
           relation: c.relation,
           phone: c.phone,
@@ -146,7 +146,7 @@ async function migrateLegacyLocalData(uid) {
       await supabase.from('vitals').upsert(
         vitals.map((v) => ({
           id: toDbId(v.id),
-          user_id: uid,
+          id: uid,
           type: v.type,
           value: v.value,
           date: v.date,
@@ -172,7 +172,7 @@ async function migrateLegacyLocalData(uid) {
             patch.emergency_numbers = JSON.parse(rawEm);
           }
           if (Object.keys(patch).length > 0) {
-            await supabase.from('user_profiles').upsert({ user_id: uid, ...patch }, { onConflict: 'user_id' });
+            await supabase.from('user_profiles').upsert({ id: uid, ...patch }, { onConflict: 'id' });
           }
         }
       } catch { /* ignore */ }
@@ -213,8 +213,8 @@ export function requireAuth(onAuthenticated) {
     try {
       // Ensure user profile row exists in Supabase
       await supabase.from('user_profiles').upsert({
-        user_id: user.id
-      }, { onConflict: 'user_id' });
+        id: user.id
+      }, { onConflict: 'id' });
 
       // Migrate any legacy local data safely on first cloud login
       await migrateLegacyLocalData(user.id);
@@ -285,7 +285,7 @@ export const SaarthyDB = {
     const { data, error } = await supabase
       .from('medicines')
       .select('*')
-      .eq('user_id', uid)
+      .eq('id', uid)
       .order('date', { ascending: true })
       .order('time', { ascending: true });
     throwIfError(error, 'getMedicines');
@@ -306,7 +306,7 @@ export const SaarthyDB = {
     const dbId = toDbId(id);
     const { error } = await supabase.from('medicines').upsert({
       id: dbId,
-      user_id: uid,
+      id: uid,
       name: med.name,
       dosage: med.dosage,
       date: med.date,
@@ -333,7 +333,7 @@ export const SaarthyDB = {
     const { error } = await supabase
       .from('medicines')
       .update(patch)
-      .eq('user_id', uid)
+      .eq('id', uid)
       .eq('id', toDbId(id));
     throwIfError(error, 'updateMedicine');
   },
@@ -342,7 +342,7 @@ export const SaarthyDB = {
     const { error } = await supabase
       .from('medicines')
       .delete()
-      .eq('user_id', uid)
+      .eq('id', uid)
       .eq('id', toDbId(id));
     throwIfError(error, 'deleteMedicine');
   },
@@ -352,7 +352,7 @@ export const SaarthyDB = {
     const { data, error } = await supabase
       .from('routines')
       .select('*')
-      .eq('user_id', uid)
+      .eq('id', uid)
       .order('time', { ascending: true });
     throwIfError(error, 'getRoutines');
     return (data || []).map((row) => ({
@@ -367,7 +367,7 @@ export const SaarthyDB = {
   async saveRoutine(uid, id, rt) {
     const { error } = await supabase.from('routines').upsert({
       id: toDbId(id),
-      user_id: uid,
+      id: uid,
       title: rt.title,
       time: rt.time,
       category: rt.category,
@@ -386,7 +386,7 @@ export const SaarthyDB = {
     const { error } = await supabase
       .from('routines')
       .update(patch)
-      .eq('user_id', uid)
+      .eq('id', uid)
       .eq('id', toDbId(id));
     throwIfError(error, 'updateRoutine');
   },
@@ -395,7 +395,7 @@ export const SaarthyDB = {
     const { error } = await supabase
       .from('routines')
       .delete()
-      .eq('user_id', uid)
+      .eq('id', uid)
       .eq('id', toDbId(id));
     throwIfError(error, 'deleteRoutine');
   },
@@ -405,7 +405,7 @@ export const SaarthyDB = {
     const { data, error } = await supabase
       .from('appointments')
       .select('*')
-      .eq('user_id', uid)
+      .eq('id', uid)
       .order('date', { ascending: true })
       .order('time', { ascending: true });
     throwIfError(error, 'getAppointments');
@@ -425,7 +425,7 @@ export const SaarthyDB = {
   async saveAppointment(uid, id, apt) {
     const { error } = await supabase.from('appointments').upsert({
       id: toDbId(id),
-      user_id: uid,
+      id: uid,
       doctor: apt.doctor,
       specialty: apt.specialty,
       date: apt.date,
@@ -442,7 +442,7 @@ export const SaarthyDB = {
     const { error } = await supabase
       .from('appointments')
       .update(partial)
-      .eq('user_id', uid)
+      .eq('id', uid)
       .eq('id', toDbId(id));
     throwIfError(error, 'updateAppointment');
   },
@@ -451,7 +451,7 @@ export const SaarthyDB = {
     const { error } = await supabase
       .from('appointments')
       .delete()
-      .eq('user_id', uid)
+      .eq('id', uid)
       .eq('id', toDbId(id));
     throwIfError(error, 'deleteAppointment');
   },
@@ -461,7 +461,7 @@ export const SaarthyDB = {
     const { data, error } = await supabase
       .from('contacts')
       .select('*')
-      .eq('user_id', uid);
+      .eq('id', uid);
     throwIfError(error, 'getContacts');
     return (data || []).map((row) => ({
       id: String(row.id),
@@ -475,7 +475,7 @@ export const SaarthyDB = {
   async saveContact(uid, id, ct) {
     const { error } = await supabase.from('contacts').upsert({
       id: toDbId(id),
-      user_id: uid,
+      id: uid,
       name: ct.name,
       relation: ct.relation,
       phone: ct.phone,
@@ -488,7 +488,7 @@ export const SaarthyDB = {
     const { error } = await supabase
       .from('contacts')
       .delete()
-      .eq('user_id', uid)
+      .eq('id', uid)
       .eq('id', toDbId(id));
     throwIfError(error, 'deleteContact');
   },
@@ -498,7 +498,7 @@ export const SaarthyDB = {
     const { data, error } = await supabase
       .from('vitals')
       .select('*')
-      .eq('user_id', uid)
+      .eq('id', uid)
       .order('date', { ascending: false })
       .order('time', { ascending: false });
     throwIfError(error, 'getVitals');
@@ -515,7 +515,7 @@ export const SaarthyDB = {
   async saveVital(uid, id, v) {
     const { error } = await supabase.from('vitals').upsert({
       id: toDbId(id),
-      user_id: uid,
+      id: uid,
       type: v.type,
       value: v.value,
       date: v.date,
@@ -529,7 +529,7 @@ export const SaarthyDB = {
     const { error } = await supabase
       .from('vitals')
       .delete()
-      .eq('user_id', uid)
+      .eq('id', uid)
       .eq('id', toDbId(id));
     throwIfError(error, 'deleteVital');
   },
@@ -539,7 +539,7 @@ export const SaarthyDB = {
     const { data, error } = await supabase
       .from('user_profiles')
       .select('*')
-      .eq('user_id', uid)
+      .eq('id', uid)
       .maybeSingle();
     throwIfError(error, 'getProfileRow');
     return data;
@@ -553,9 +553,9 @@ export const SaarthyDB = {
 
   async saveEmergencyNumbers(uid, data) {
     const { error } = await supabase.from('user_profiles').upsert({
-      user_id: uid,
+      id: uid,
       emergency_numbers: data
-    }, { onConflict: 'user_id' });
+    }, { onConflict: 'id' });
     throwIfError(error, 'saveEmergencyNumbers');
   },
 
@@ -567,9 +567,9 @@ export const SaarthyDB = {
 
   async saveMedicalId(uid, data) {
     const { error } = await supabase.from('user_profiles').upsert({
-      user_id: uid,
+      id: uid,
       medical_id: data
-    }, { onConflict: 'user_id' });
+    }, { onConflict: 'id' });
     throwIfError(error, 'saveMedicalId');
   },
 
@@ -583,9 +583,9 @@ export const SaarthyDB = {
     const existing = (await this.getPreferences(uid)) || {};
     const merged = { ...existing, ...partial };
     const { error } = await supabase.from('user_profiles').upsert({
-      user_id: uid,
+      id: uid,
       preferences: merged
-    }, { onConflict: 'user_id' });
+    }, { onConflict: 'id' });
     throwIfError(error, 'savePreferences');
   }
 };
